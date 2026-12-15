@@ -1,6 +1,5 @@
 using IntelcomTracker.Models;
 using IntelcomTracker.Services;
-using Xunit;
 
 namespace IntelcomTracker.Tests;
 

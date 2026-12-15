@@ -1,5 +1,4 @@
 using IntelcomTracker.Ui;
-using Xunit;
 
 namespace IntelcomTracker.Tests;
 

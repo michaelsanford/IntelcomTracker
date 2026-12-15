@@ -1,7 +1,6 @@
 using System.Net;
 using System.Text;
 using IntelcomTracker.Services;
-using Xunit;
 
 namespace IntelcomTracker.Tests;
 
@@ -67,7 +66,7 @@ public class IntelcomApiClientTests
     {
         var (client, _) = Build((_, _) => Json(FullPayload));
 
-        var result = await client.GetTrackingAsync("ABC123");
+        var result = await client.GetTrackingAsync("ABC123", TestContext.Current.CancellationToken);
 
         Assert.NotNull(result);
         Assert.Equal("ABC123", result!.TrackingId);
@@ -93,7 +92,7 @@ public class IntelcomApiClientTests
     {
         var (client, handler) = Build((_, _) => Json(FullPayload));
 
-        await client.GetTrackingAsync("AB CD/12"); // chars that must be URL-escaped
+        await client.GetTrackingAsync("AB CD/12", TestContext.Current.CancellationToken); // chars that must be URL-escaped
 
         var req = handler.LastRequest!;
         Assert.Equal(HttpMethod.Get, req.Method);
@@ -107,7 +106,7 @@ public class IntelcomApiClientTests
     {
         var (client, _) = Build((_, _) => Json("{}", HttpStatusCode.NotFound));
 
-        Assert.Null(await client.GetTrackingAsync("X"));
+        Assert.Null(await client.GetTrackingAsync("X", TestContext.Current.CancellationToken));
     }
 
     [Fact]
@@ -115,7 +114,7 @@ public class IntelcomApiClientTests
     {
         var (client, _) = Build((_, _) => Json("{ this is not json"));
 
-        Assert.Null(await client.GetTrackingAsync("X"));
+        Assert.Null(await client.GetTrackingAsync("X", TestContext.Current.CancellationToken));
     }
 
     [Fact]
@@ -124,7 +123,7 @@ public class IntelcomApiClientTests
         // Valid wrapper but no result payload -> null.
         var (client, _) = Build((_, _) => Json("""{ "success": true, "data": { "code": "404" } }"""));
 
-        Assert.Null(await client.GetTrackingAsync("X"));
+        Assert.Null(await client.GetTrackingAsync("X", TestContext.Current.CancellationToken));
     }
 
     [Fact]

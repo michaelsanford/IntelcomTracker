@@ -1,7 +1,6 @@
 using IntelcomTracker.Models;
 using IntelcomTracker.Services;
 using Microsoft.Extensions.Time.Testing;
-using Xunit;
 
 namespace IntelcomTracker.Tests;
 
